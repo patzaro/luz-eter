@@ -29,7 +29,7 @@ Mi primer repositorio en GitHub. Aquí publico las aplicaciones que voy creando 
 | [`mis_tareas`](mis_tareas/README.md) | Gestor de tareas con persistencia local | HTML + CSS + JS | ✅ [Demo](https://patzaro.github.io/luz-eter/mis_tareas/) |
 | [`pregunta-a-gemini`](pregunta-a-gemini/README.md) | Tutorial y ejemplo para integrar Gemini con Apps Script | HTML + JS + Google Apps Script | No (requiere configurar la URL) |
 | [`scripts-en-python`](scripts-en-python/README.md) | Scripts sueltos de Python | Python 3 | — |
-| [`servidor_mcp`](servidor_mcp/README.MD) | Servidor de ejemplo con FastAPI y un CSV | Python + FastAPI + pandas | — |
+| [`servidor_mcp`](servidor_mcp/README.MD) | Servidor MCP que expone un CSV de usuarios como herramientas | Python + MCP SDK + pandas | — |
 
 ---
 
@@ -87,6 +87,7 @@ luz-eter/
 └── servidor_mcp/
     ├── main.py
     ├── usuarios.csv
+    ├── requirements.txt
     └── README.MD
 ```
 
@@ -305,30 +306,45 @@ python3 nombre_del_script.py
 
 ---
 
-### 🧩 `servidor_mcp` — Servidor con FastAPI
+### 🧩 `servidor_mcp` — Servidor MCP con FastMCP
 
-Servidor de ejemplo creado con **GitHub Copilot** que usa **FastAPI** y un archivo CSV como fuente de datos externa.
+Servidor **MCP (Model Context Protocol)** real, creado con **GitHub Copilot** y adaptado para usar el SDK oficial de Python (`FastMCP`). Expone el archivo `usuarios.csv` como herramientas que cualquier cliente MCP (Claude Desktop, OpenCode, LangChain…) puede usar.
 
-**Endpoints:**
+**Herramientas:**
 
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| `GET` | `/usuario_csv/{nombre}` | Busca un usuario por nombre en `usuarios.csv` y devuelve su edad y ciudad. |
-| `POST` | `/agregar_usuario` | Añade un usuario nuevo al CSV. Recibe `nombre`, `edad` y `ciudad` en JSON. |
+| Herramienta | Descripción |
+|-------------|-------------|
+| `buscar_usuario(nombre)` | Busca un usuario por nombre en `usuarios.csv` (sin distinguir mayúsculas) y devuelve su edad y ciudad. |
+| `listar_usuarios()` | Devuelve todos los usuarios registrados. |
+| `agregar_usuario(nombre, edad, ciudad)` | Añade un usuario nuevo al CSV; rechaza nombres repetidos y edades fuera de 1–129. |
 
-**Cómo ejecutarlo:**
+**Cómo instalarlo y ejecutarlo:**
 
 ```bash
 cd servidor_mcp
-py -m uvicorn main:app --reload
+py -m pip install -r requirements.txt
+py main.py
 ```
 
-- Servidor local: <http://127.0.0.1:8000>
-- Documentación interactiva (Swagger UI): <http://127.0.0.1:8000/docs>
+El servidor usa el transporte **stdio**: debe lanzarlo un cliente MCP. Si lo ejecutas a mano, el proceso se queda esperando mensajes JSON-RPC (es normal).
 
-El archivo `usuarios.csv` incluye varios registros de ejemplo. Desde Swagger se pueden probar ambos endpoints y comprobar los cambios en el CSV.
+**Conectarlo a OpenCode** (`opencode.json`):
 
-**Posibles mejoras:** listar todos los usuarios, editar y eliminar registros, e integrarlo con clientes MCP como LangChain o Semantic Kernel.
+```json
+{
+  "mcp": {
+    "usuarios-csv": {
+      "type": "local",
+      "command": ["py", "servidor_mcp/main.py"],
+      "enabled": true
+    }
+  }
+}
+```
+
+El `README.MD` de la carpeta incluye también la configuración para Claude Desktop y ejemplos de uso.
+
+**Posibles mejoras:** añadir `actualizar_usuario` y `eliminar_usuario`, exponer el CSV como *resource* MCP o sustituirlo por SQLite.
 
 ---
 
@@ -359,13 +375,13 @@ Apps publicadas actualmente:
 | `generador-de-números-aleatorios` | Abrir `index.html` o servir la carpeta |
 | `generador-de-sda-para-epva` | `npm install` y `npm run dev` |
 | Scripts de Python | `python3 nombre_del_script.py` |
-| `servidor_mcp` | `py -m uvicorn main:app --reload` |
+| `servidor_mcp` | `py -m pip install -r requirements.txt` y `py main.py` |
 
 Requisitos habituales:
 
 - Un navegador moderno para las apps web.
 - **Node.js** para el generador de SDA.
-- **Python 3** para los scripts y el servidor FastAPI.
+- **Python 3** para los scripts y el servidor MCP.
 - Conexión a internet solo para las apps que llaman a APIs externas o reproducen streams.
 
 ---
@@ -377,7 +393,7 @@ Este repositorio es un cuaderno de experimentos con distintas herramientas de IA
 - **Claude Sonnet 4:** guía de publicación en GitHub y app de equilibrio simétrico/asimétrico.
 - **DeepSeek:** alarma web, mi radio y mis tareas.
 - **Google AI Studio / Gemini:** generador de números aleatorios, ejemplo de integración con Gemini y generador de SDA.
-- **GitHub Copilot:** servidor MCP con FastAPI.
+- **GitHub Copilot:** servidor MCP con FastMCP.
 
 Cada carpeta incluye su propio `README.md` con más detalles sobre el prompt, el proceso de creación o las limitaciones de cada app.
 
