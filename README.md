@@ -308,7 +308,7 @@ python3 nombre_del_script.py
 
 ### 🧩 `servidor_mcp` — Servidor MCP con FastMCP
 
-Servidor **MCP (Model Context Protocol)** real, creado con **GitHub Copilot** y adaptado para usar el SDK oficial de Python (`FastMCP`). Expone el archivo `usuarios.csv` como herramientas que cualquier cliente MCP (Claude Desktop, OpenCode, LangChain…) puede usar.
+Servidor **MCP (Model Context Protocol)** real, creado con **GitHub Copilot** y adaptado para usar el SDK oficial de Python (`FastMCP`). Expone el archivo `usuarios.csv` como herramientas que cualquier cliente MCP (por ejemplo, OpenCode) puede usar.
 
 **Herramientas:**
 
@@ -342,7 +342,7 @@ El servidor usa el transporte **stdio**: debe lanzarlo un cliente MCP. Si lo eje
 }
 ```
 
-El `README.MD` de la carpeta incluye también la configuración para Claude Desktop y ejemplos de uso.
+El `README.MD` de la carpeta incluye ejemplos de uso.
 
 **Posibles mejoras:** añadir `actualizar_usuario` y `eliminar_usuario`, exponer el CSV como *resource* MCP o sustituirlo por SQLite.
 
