@@ -51,21 +51,6 @@ el cliente MCP, no a mano.
 
 ## Conectarlo a un cliente MCP
 
-### Claude Desktop
-
-Edita `claude_desktop_config.json` y añade (con la ruta absoluta a `main.py`):
-
-```json
-{
-  "mcpServers": {
-    "usuarios-csv": {
-      "command": "py",
-      "args": ["C:\\ruta\\completa\\luz-eter\\servidor_mcp\\main.py"]
-    }
-  }
-}
-```
-
 ### OpenCode
 
 En `opencode.json`:
